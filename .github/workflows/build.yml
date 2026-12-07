@@ -10,6 +10,15 @@ jobs:
     - name: Unzip Project
       run: unzip -o -q Pulse-Android-Capacitor-1.0.0.zip -d project || true
 
+    # --- 新增的权限修复步骤 ---
+    - name: Fix Permissions
+      run: |
+        # 为项目中的所有文件和文件夹添加读写执行权限
+        chmod -R 777 project
+        # 特别确保 gradlew 脚本具有可执行权限
+        chmod +x project/android/gradlew
+    # -------------------------
+
     - uses: actions/setup-node@v4
       with:
         node-version: '24'
